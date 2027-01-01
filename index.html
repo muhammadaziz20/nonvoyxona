@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Issiq Tandir — nonvoyxona</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fff1cf;
+      --ink: #231508;
+      --brown: #7a4019;
+      --orange: #f07d17;
+      --yellow: #ffc832;
+      --red: #c8321e
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden
+    }
+
+    body {
+      font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+      color: var(--ink);
+      font-size: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%237a4019' stroke-width='1.5' opacity='.22'%3E%3Cpath d='M20 70Q25 45 22 20M22 30q-10-2-11-11 10 0 11 11q10-2 11-11-10 0-11 11M22 46q-10-2-11-11 10 0 11 11q10-2 11-11-10 0-11 11M55 70q8-22 28-8-10 18-28 8M63 62l4 8M71 59l4 8'/%3E%3C/svg%3E"), radial-gradient(circle at 50% 110%, #f07d17, #ffc832 40%, #fff1cf 75%)
+    }
+
+    .app {
+      height: 100vh;
+      height: 100dvh;
+      max-width: 440px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3vh;
+      padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom))
+    }
+
+    .box,
+    button,
+    input {
+      border: 2.5px solid var(--ink);
+      border-radius: 255px 14px 225px 14px/14px 225px 14px 255px;
+      background: #fffaea;
+      box-shadow: 3px 4px 0 var(--ink);
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink)
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: default
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    h1 {
+      font-size: 30px;
+      color: var(--red);
+      text-shadow: 2px 2px 0 var(--yellow)
+    }
+
+    #dots {
+      width: 44px;
+      height: 44px;
+      font-size: 28px
+    }
+
+    #menu {
+      position: absolute;
+      right: 16px;
+      top: 62px;
+      z-index: 3;
+      padding: 8px;
+      display: grid;
+      gap: 8px;
+      transform-origin: top;
+      transform: scaleY(0);
+      transition: .25s;
+      visibility: hidden
+    }
+
+    #menu.open {
+      transform: none;
+      visibility: visible
+    }
+
+    #menu button {
+      padding: 8px 20px
+    }
+
+    .page {
+      flex: 1;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+      gap: 1.3vh
+    }
+
+    .page.on {
+      display: flex
+    }
+
+    .grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template: repeat(3, 1fr)/1fr 1fr;
+      gap: 10px
+    }
+
+    .bread {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1
+    }
+
+    .bread i {
+      font-style: normal;
+      font-size: min(40px, 5vh)
+    }
+
+    .bread small {
+      font-size: 15px;
+      color: var(--brown)
+    }
+
+    .bread.sel {
+      background: var(--yellow)
+    }
+
+    .bread b {
+      position: absolute;
+      top: 3px;
+      right: 10px;
+      color: var(--red);
+      font-size: 22px
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .step button {
+      width: 60px;
+      height: 44px;
+      font-size: 28px;
+      background: var(--orange)
+    }
+
+    .step button:disabled {
+      background: #fffaea
+    }
+
+    #cur button {
+      flex: 1
+    }
+
+    #cur .sel {
+      background: var(--brown);
+      color: #fff1cf
+    }
+
+    .total {
+      text-align: center;
+      font-size: 24px
+    }
+
+    .big {
+      background: var(--red);
+      color: #fff1cf;
+      font-size: 23px;
+      padding: 8px;
+      width: 100%
+    }
+
+    .card {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      text-align: center
+    }
+
+    .card h2 {
+      color: var(--red)
+    }
+
+    a.link {
+      color: var(--brown);
+      font-size: 22px
+    }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: #231508bb;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 5
+    }
+
+    #modal .box {
+      width: 100%;
+      max-width: 380px;
+      max-height: 100%;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: center
+    }
+
+    input {
+      padding: 8px 14px;
+      width: 100%
+    }
+
+    #receipt {
+      white-space: pre-line;
+      text-align: left;
+      border-top: 2px dashed var(--ink);
+      border-bottom: 2px dashed var(--ink);
+      padding: 6px 0;
+      line-height: 1.2
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <h1>Issiq Tandir</h1><button id="dots" aria-label="Menyu">⋮</button>
+    </header>
+    <nav id="menu" class="box">
+      <button data-p="order">Buyurtma berish</button><button data-p="info">Ma'lumot</button><button
+        data-p="contact">Bog'lanish</button>
+    </nav>
+    <main class="page on" id="order">
+      <div class="grid" id="grid"></div>
+      <div class="row step"><button id="minus" aria-label="Kamaytirish">−</button>
+        <div class="total" id="picked">Non tanlang</div><button id="plus" aria-label="Qo'shish">+</button>
+      </div>
+      <div class="row" id="cur"><button data-c="UZS">UZS</button><button data-c="RUB">RUB ₽</button><button
+          data-c="USD">USD $</button></div>
+      <div class="total" id="total"></div>
+      <button class="big" id="send" hidden>Buyurtmani yuborish</button>
+    </main>
+    <section class="page" id="info">
+      <div class="box card">
+        <h2>Ma'lumot</h2>
+        <p>Nonlarimiz har kuni tandirdan yangi uziladi.</p>
+        <p>Ish vaqti: har kuni 06:00 – 20:00</p>
+        <p>Manzil: Toshkent, (manzilingizni yozing)</p>
+      </div>
+    </section>
+    <section class="page" id="contact">
+      <div class="box card">
+        <h2>Bog'lanish</h2><a class="link" href="tel:+998900000000">+998 90 000 00 00</a><a class="link"
+          href="https://t.me/username">Telegram: @username</a>
+      </div>
+    </section>
+  </div>
+  <div id="modal">
+    <div class="box" id="sheet"></div>
+  </div>
+  <script>
+    // ===== SOZLAMALAR: shu yerni o'zgartiring =====
+    const WORKER_URL = "https://nonvoyxona.elesien05.workers.dev/"; // Cloudflare Worker manzili
+    const RATES = {UZS: 1, RUB: 150, USD: 12500}; // 1 birlik necha so'm (taxminiy, yangilab turing)
+    const BREADS = [ // nomi, narxi (so'm), belgi
+      ["Obi non", 4000, "🫓"], ["Patir", 8000, "🥯"], ["Buxanka", 5000, "🍞"],
+      ["Baton", 6000, "🥖"], ["Kruassan", 12000, "🥐"], ["Shirmoy non", 10000, "🥨"]];
+    // ==============================================
+    const $ = id => document.getElementById(id);
+    const qty = BREADS.map(() => 0); let sel = null, cur = "UZS", busy = false;
+    const load = k => {try {return localStorage.getItem(k) || ""} catch (e) {return ""} };
+    const save = (k, v) => {try {localStorage.setItem(k, v)} catch (e) { } };
+    const money = s => cur == "UZS" ? s.toLocaleString("ru-RU") + " so'm" : (s / RATES[cur]).toFixed(2) + (cur == "RUB" ? " ₽" : " $");
+    const sum = () => qty.reduce((a, q, i) => a + q * BREADS[i][1], 0);
+    const lines = () => BREADS.map((b, i) => qty[i] ? `• ${b[0]} × ${qty[i]} = ${money(qty[i] * b[1])}` : "").filter(Boolean).join("\n");
+    function draw() {
+      $("grid").innerHTML = BREADS.map((b, i) => `<button class="bread ${i === sel ? "sel" : ""}" data-i="${i}"><i>${b[2]}</i>${b[0]}<small>${money(b[1])}</small>${qty[i] ? `<b>${qty[i]}</b>` : ""}</button>`).join("");
+      $("picked").textContent = sel === null ? "Non tanlang" : `${BREADS[sel][0]}: ${qty[sel]}`;
+      $("plus").disabled = sel === null; $("minus").disabled = sel === null || !qty[sel];
+      $("total").textContent = "Jami: " + money(sum()); $("send").hidden = !sum();
+      document.querySelectorAll("#cur button").forEach(b => b.className = b.dataset.c == cur ? "sel" : "");
+    }
+    $("grid").onclick = e => {const b = e.target.closest(".bread"); if (b) {sel = +b.dataset.i; draw()} };
+    $("plus").onclick = () => {qty[sel] = Math.min(99, qty[sel] + 1); draw()};
+    $("minus").onclick = () => {qty[sel]--; draw()};
+    $("cur").onclick = e => {if (e.target.dataset.c) {cur = e.target.dataset.c; draw()} };
+    $("dots").onclick = () => $("menu").classList.toggle("open");
+    $("menu").onclick = e => {
+      const p = e.target.dataset.p; if (!p) return;
+      document.querySelectorAll(".page").forEach(x => x.classList.toggle("on", x.id == p)); $("menu").classList.remove("open")
+    };
+    const close = () => $("modal").style.display = "none";
+    const show = h => {$("sheet").innerHTML = h; $("modal").style.display = "flex"};
+    $("send").onclick = () => {
+      if (load("name")) return send();
+      show(`<h2>Ismingiz nima?</h2><input id="fn" placeholder="Ism" maxlength="30"><input id="ln" placeholder="Familya (ixtiyoriy)" maxlength="30"><button class="big" id="ok">Yuborish</button><button id="no">Bekor qilish</button>`);
+      $("no").onclick = close;
+      $("ok").onclick = () => {
+        const f = $("fn").value.trim(); if (!f) return $("fn").focus();
+        save("name", (f + " " + $("ln").value.trim()).trim()); window.tmpName = (f + " " + $("ln").value.trim()).trim(); send()
+      };
+    };
+    async function send() {
+      if (busy) return; busy = true;
+      const name = load("name") || window.tmpName;
+      // Bir haftadagi soniya raqami: 7 kundan keyin qayta ishlatiladi
+      const id = String(Math.floor(Date.now() / 1000) % 604800).padStart(6, "0");
+      const until = new Date(Date.now() + 6048e5).toLocaleDateString("ru-RU");
+      const text = `🆔 ID: ${id}\n(${name})\n\n${lines()}\n\n💰 Jami: ${money(sum())}` + (cur == "UZS" ? "" : ` (${sum()} so'm)`);
+      show(`<h2>Yuborilmoqda…</h2>`);
+      try {
+        if (WORKER_URL) {const r = await fetch(WORKER_URL, {method: "POST", body: text}); if (!r.ok) throw 0}
+        show(`<h2>${WORKER_URL ? "Buyurtma qabul qilindi" : "Sinov: yuborilmadi"}</h2><div id="receipt"></div><h2>ID: ${id}</h2><small>${until} gacha amal qiladi. Skrinshot qilib oling.</small><button class="big" id="done">Yopish</button><button id="rename">Ismni o'zgartirish</button>`);
+        $("receipt").textContent = `${name}\n${lines()}\nTaxminiy to'lov: ${money(sum())}`;
+        $("done").onclick = () => {qty.fill(0); sel = null; close(); draw()};
+        $("rename").onclick = () => {save("name", ""); window.tmpName = ""; qty.fill(0); sel = null; close(); draw()};
+      } catch (e) {
+        show(`<h2>Yuborilmadi</h2><p>Internetni tekshirib, qayta urinib ko'ring.</p><button class="big" id="done">Yopish</button>`);
+        $("done").onclick = close;
+      }
+      busy = false;
+    }
+    draw();
+  </script>
+</body>
+
+</html>
