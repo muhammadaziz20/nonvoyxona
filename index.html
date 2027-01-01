@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Issiq Tandir — nonvoyxona</title>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
   <style>
     :root {
       --paper: #fff1cf;
@@ -29,7 +29,7 @@
     }
 
     body {
-      font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+      font-family: 'Pangolin', 'Comic Sans MS', cursive;
       color: var(--ink);
       font-size: 18px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%237a4019' stroke-width='1.5' opacity='.22'%3E%3Cpath d='M20 70Q25 45 22 20M22 30q-10-2-11-11 10 0 11 11q10-2 11-11-10 0-11 11M22 46q-10-2-11-11 10 0 11 11q10-2 11-11-10 0-11 11M55 70q8-22 28-8-10 18-28 8M63 62l4 8M71 59l4 8'/%3E%3C/svg%3E"), radial-gradient(circle at 50% 110%, #f07d17, #ffc832 40%, #fff1cf 75%)
@@ -257,39 +257,160 @@
       padding: 6px 0;
       line-height: 1.2
     }
+
+    h1 {
+      font-size: 22px
+    }
+
+    #langs {
+      display: flex;
+      gap: 5px;
+      margin-left: auto;
+      margin-right: 8px
+    }
+
+    #langs button {
+      font-size: 14px;
+      padding: 4px 6px
+    }
+
+    #langs .sel,
+    .opts .sel,
+    #sheet .row .sel {
+      background: var(--yellow)
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .opts button,
+    #sheet .row button {
+      padding: 5px
+    }
+
+    #sheet {
+      overflow-y: auto
+    }
+
+    #sheet .row input {
+      min-width: 0;
+      flex: 1
+    }
+
+    #err {
+      color: var(--red)
+    }
+
+    #tm {
+      flex: 1;
+      font-size: 22px
+    }
+
+    #picker {
+      position: fixed;
+      inset: 0;
+      background: #231508bb;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px
+    }
+
+    #picker .box {
+      width: 100%;
+      max-width: 320px;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: center
+    }
+
+    .cols {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center
+    }
+
+    .cols>b {
+      font-size: 34px
+    }
+
+    .col {
+      width: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .col input {
+      text-align: center;
+      font-size: 28px;
+      padding: 2px
+    }
+
+    .wheel {
+      height: 132px;
+      width: 100%;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      padding: 44px 0;
+      font-size: 28px;
+      background: linear-gradient(transparent 44px, var(--yellow) 44px 88px, transparent 88px)
+    }
+
+    .wheel div {
+      height: 44px;
+      line-height: 44px;
+      scroll-snap-align: center;
+      cursor: pointer
+    }
+
+    .warn {
+      color: var(--red)
+    }
   </style>
 </head>
 
 <body>
   <div class="app">
     <header>
-      <h1>Issiq Tandir</h1><button id="dots" aria-label="Menyu">⋮</button>
+      <h1 data-t="brand"></h1>
+      <div id="langs"><button data-l="uz">UZ</button><button data-l="en">EN</button><button data-l="ru">RU</button>
+      </div><button id="dots" aria-label="Menu">⋮</button>
     </header>
-    <nav id="menu" class="box">
-      <button data-p="order">Buyurtma berish</button><button data-p="info">Ma'lumot</button><button
-        data-p="contact">Bog'lanish</button>
-    </nav>
+    <nav id="menu" class="box"><button data-p="order" data-t="mOrder"></button><button data-p="info"
+        data-t="mInfo"></button><button data-p="contact" data-t="mContact"></button></nav>
     <main class="page on" id="order">
       <div class="grid" id="grid"></div>
-      <div class="row step"><button id="minus" aria-label="Kamaytirish">−</button>
-        <div class="total" id="picked">Non tanlang</div><button id="plus" aria-label="Qo'shish">+</button>
+      <div class="row step"><button id="minus">−</button>
+        <div class="total" id="picked"></div><button id="plus">+</button>
       </div>
       <div class="row" id="cur"><button data-c="UZS">UZS</button><button data-c="RUB">RUB ₽</button><button
           data-c="USD">USD $</button></div>
       <div class="total" id="total"></div>
-      <button class="big" id="send" hidden>Buyurtmani yuborish</button>
+      <button class="big" id="send" data-t="next" hidden></button>
     </main>
     <section class="page" id="info">
       <div class="box card">
-        <h2>Ma'lumot</h2>
-        <p>Nonlarimiz har kuni tandirdan yangi uziladi.</p>
-        <p>Ish vaqti: har kuni 06:00 – 20:00</p>
-        <p>Manzil: Toshkent, (manzilingizni yozing)</p>
+        <h2 data-t="mInfo"></h2>
+        <p data-t="fresh"></p>
+        <p data-t="hours"></p>
+        <p data-t="address"></p>
       </div>
     </section>
     <section class="page" id="contact">
       <div class="box card">
-        <h2>Bog'lanish</h2><a class="link" href="tel:+998900000000">+998 90 000 00 00</a><a class="link"
+        <h2 data-t="mContact"></h2><a class="link" href="tel:+998900000000">+998 90 000 00 00</a><a class="link"
           href="https://t.me/username">Telegram: @username</a>
       </div>
     </section>
@@ -298,67 +419,141 @@
     <div class="box" id="sheet"></div>
   </div>
   <script>
-    // ===== SOZLAMALAR: shu yerni o'zgartiring =====
-    const WORKER_URL = "https://nonvoyxona.elesien05.workers.dev/"; // Cloudflare Worker manzili
-    const RATES = {UZS: 1, RUB: 150, USD: 12500}; // 1 birlik necha so'm (taxminiy, yangilab turing)
-    const BREADS = [ // nomi, narxi (so'm), belgi
-      ["Obi non", 4000, "🫓"], ["Patir", 8000, "🥯"], ["Buxanka", 5000, "🍞"],
-      ["Baton", 6000, "🥖"], ["Kruassan", 12000, "🥐"], ["Shirmoy non", 10000, "🥨"]];
-    // ==============================================
-    const $ = id => document.getElementById(id);
-    const qty = BREADS.map(() => 0); let sel = null, cur = "UZS", busy = false;
-    const load = k => {try {return localStorage.getItem(k) || ""} catch (e) {return ""} };
-    const save = (k, v) => {try {localStorage.setItem(k, v)} catch (e) { } };
-    const money = s => cur == "UZS" ? s.toLocaleString("ru-RU") + " so'm" : (s / RATES[cur]).toFixed(2) + (cur == "RUB" ? " ₽" : " $");
-    const sum = () => qty.reduce((a, q, i) => a + q * BREADS[i][1], 0);
-    const lines = () => BREADS.map((b, i) => qty[i] ? `• ${b[0]} × ${qty[i]} = ${money(qty[i] * b[1])}` : "").filter(Boolean).join("\n");
+    const WORKER_URL = ""; // Cloudflare Worker manzili
+    const RATES = { UZS: 1, RUB: 150, USD: 12500 };
+    const PRICES = [4000, 8000, 5000, 6000, 12000, 10000];
+    const ICONS = ["🫓", "🥯", "🍞", "🥖", "🥐", "🥨"];
+    const OPEN = 360, CLOSE = 1200; // 06:00 – 20:00 (daqiqada)
+    const L = {
+      uz: {
+        h: "soat", m: "daqiqa", brand: "Issiq Tandir", mOrder: "Buyurtma berish", mInfo: "Ma'lumot", mContact: "Bog'lanish", next: "Davom etish", pick: "Non tanlang", total: "Jami", sum: "so'm",
+        breads: ["Obi non", "Patir", "Buxanka", "Baton", "Kruassan", "Shirmoy non"],
+        fresh: "Nonlarimiz har kuni tandirdan yangi uziladi.", hours: "Ish vaqti: har kuni 06:00 – 20:00", address: "Manzil: Toshkent, (manzilingizni yozing)",
+        when: "Qachon olib ketasiz?", today: "Bugun", tomorrow: "Ertaga", exact: "Aniq vaqtni yozing", confirm: "Tasdiqlash", cancel: "Bekor qilish",
+        badTime: "06:00–20:00 oralig'ida, kamida 20 daqiqadan keyingi vaqtni tanlang.", askName: "Ismingiz nima?", fn: "Ism", ln: "Familya (ixtiyoriy)", send: "Yuborish",
+        sending: "Yuborilmoqda…", done: "Buyurtma qabul qilindi", pickup: "Olib ketish", pay: "Taxminiy to'lov", valid: d => `${d} gacha amal qiladi. Skrinshot qilib oling.`,
+        close: "Yopish", rename: "Ismni o'zgartirish", fail: "Yuborilmadi"
+      },
+      en: {
+        h: "hour", m: "minute", brand: "Hot Tandoor", mOrder: "Place an order", mInfo: "About us", mContact: "Contact", next: "Continue", pick: "Pick a bread", total: "Total", sum: "UZS",
+        breads: ["Obi non", "Patir", "Sandwich loaf", "Baton", "Croissant", "Shirmoy non"],
+        fresh: "Our bread comes fresh from the tandoor every day.", hours: "Open daily, 06:00 – 20:00", address: "Address: Tashkent, (add your address)",
+        when: "When will you pick it up?", today: "Today", tomorrow: "Tomorrow", exact: "Or enter an exact time", confirm: "Confirm", cancel: "Cancel",
+        badTime: "Choose a time between 06:00 and 20:00, at least 20 minutes from now.", askName: "What's your name?", fn: "First name", ln: "Last name (optional)", send: "Send order",
+        sending: "Sending…", done: "Order received", pickup: "Pickup", pay: "Estimated total", valid: d => `Valid until ${d}. Please take a screenshot.`,
+        close: "Close", rename: "Change name", fail: "Order not sent"
+      },
+      ru: {
+        h: "часы", m: "минуты", brand: "Горячий тандыр", mOrder: "Сделать заказ", mInfo: "О нас", mContact: "Контакты", next: "Продолжить", pick: "Выберите хлеб", total: "Итого", sum: "сум",
+        breads: ["Оби нон", "Патыр", "Буханка", "Батон", "Круассан", "Ширмой нон"],
+        fresh: "Каждый день достаём свежий хлеб из тандыра.", hours: "Работаем ежедневно с 06:00 до 20:00", address: "Адрес: Ташкент, (укажите адрес)",
+        when: "Когда заберёте заказ?", today: "Сегодня", tomorrow: "Завтра", exact: "Или укажите точное время", confirm: "Подтвердить", cancel: "Отмена",
+        badTime: "Выберите время с 06:00 до 20:00, не раньше чем через 20 минут.", askName: "Как вас зовут?", fn: "Имя", ln: "Фамилия (необязательно)", send: "Отправить заказ",
+        sending: "Отправляем…", done: "Заказ принят", pickup: "Получение", pay: "Сумма к оплате (примерно)", valid: d => `Действует до ${d}. Сделайте скриншот.`,
+        close: "Закрыть", rename: "Изменить имя", fail: "Заказ не отправлен"
+      }
+    };
+    const $ = id => document.getElementById(id), all = s => document.querySelectorAll(s);
+    const load = k => { try { return localStorage.getItem(k) || "" } catch (e) { return "" } };
+    const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
+    const qty = PRICES.map(() => 0);
+    let sel = null, cur = "UZS", lang = L[load("lang")] ? load("lang") : "uz", busy = false, when = null, name = load("name");
+    const t = k => L[lang][k];
+    const money = s => cur == "UZS" ? s.toLocaleString("ru-RU") + " " + t("sum") : (s / RATES[cur]).toFixed(2) + (cur == "RUB" ? " ₽" : " $");
+    const sum = () => qty.reduce((a, q, i) => a + q * PRICES[i], 0);
+    const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    const nowMin = () => { const d = new Date(Date.now() + 18e6); return d.getUTCHours() * 60 + d.getUTCMinutes() };
+    const valid = (day, m) => m >= OPEN && m <= CLOSE && (day == 1 || m >= nowMin() + 20);
+    const label = w => `${t(w.day ? "tomorrow" : "today")} ${w.time}`;
     function draw() {
-      $("grid").innerHTML = BREADS.map((b, i) => `<button class="bread ${i === sel ? "sel" : ""}" data-i="${i}"><i>${b[2]}</i>${b[0]}<small>${money(b[1])}</small>${qty[i] ? `<b>${qty[i]}</b>` : ""}</button>`).join("");
-      $("picked").textContent = sel === null ? "Non tanlang" : `${BREADS[sel][0]}: ${qty[sel]}`;
+      document.documentElement.lang = lang; document.title = t("brand");
+      all("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+      $("grid").innerHTML = PRICES.map((p, i) => `<button class="bread ${i === sel ? "sel" : ""}" data-i="${i}"><i>${ICONS[i]}</i>${t("breads")[i]}<small>${money(p)}</small>${qty[i] ? `<b>${qty[i]}</b>` : ""}</button>`).join("");
+      $("picked").textContent = sel === null ? t("pick") : `${t("breads")[sel]}: ${qty[sel]}`;
       $("plus").disabled = sel === null; $("minus").disabled = sel === null || !qty[sel];
-      $("total").textContent = "Jami: " + money(sum()); $("send").hidden = !sum();
-      document.querySelectorAll("#cur button").forEach(b => b.className = b.dataset.c == cur ? "sel" : "");
+      $("total").textContent = t("total") + ": " + money(sum()); $("send").hidden = !sum();
+      all("#cur button").forEach(b => b.className = b.dataset.c == cur ? "sel" : "");
+      all("#langs button").forEach(b => b.className = b.dataset.l == lang ? "sel" : "");
     }
-    $("grid").onclick = e => {const b = e.target.closest(".bread"); if (b) {sel = +b.dataset.i; draw()} };
-    $("plus").onclick = () => {qty[sel] = Math.min(99, qty[sel] + 1); draw()};
-    $("minus").onclick = () => {qty[sel]--; draw()};
-    $("cur").onclick = e => {if (e.target.dataset.c) {cur = e.target.dataset.c; draw()} };
-    $("dots").onclick = () => $("menu").classList.toggle("open");
-    $("menu").onclick = e => {
-      const p = e.target.dataset.p; if (!p) return;
-      document.querySelectorAll(".page").forEach(x => x.classList.toggle("on", x.id == p)); $("menu").classList.remove("open")
-    };
     const close = () => $("modal").style.display = "none";
-    const show = h => {$("sheet").innerHTML = h; $("modal").style.display = "flex"};
-    $("send").onclick = () => {
-      if (load("name")) return send();
-      show(`<h2>Ismingiz nima?</h2><input id="fn" placeholder="Ism" maxlength="30"><input id="ln" placeholder="Familya (ixtiyoriy)" maxlength="30"><button class="big" id="ok">Yuborish</button><button id="no">Bekor qilish</button>`);
-      $("no").onclick = close;
-      $("ok").onclick = () => {
-        const f = $("fn").value.trim(); if (!f) return $("fn").focus();
-        save("name", (f + " " + $("ln").value.trim()).trim()); window.tmpName = (f + " " + $("ln").value.trim()).trim(); send()
+    const show = h => { $("sheet").innerHTML = h; $("modal").style.display = "flex" };
+    function askTime() {
+      const n = nowMin(), base = Math.max(n, OPEN), up = m => Math.ceil(m / 5) * 5;
+      const opts = [...[30, 60, 120].map(a => ({ day: 0, m: up(base + a) })), { day: 1, m: 420 }, { day: 1, m: 540 }].filter(o => valid(o.day, o.m));
+      let day = opts[0].day; when = null;
+      show(`<h2>${t("when")}</h2><div class="opts">${opts.map(o => `<button data-d="${o.day}" data-v="${hm(o.m)}">${label({ day: o.day, time: hm(o.m) })}</button>`).join("")}</div>
+ <label for="tm">${t("exact")}</label><div class="row"><button id="d0">${t("today")}</button><button id="d1">${t("tomorrow")}</button><button id="tm" value="">--:--</button></div>
+ <small id="err"></small><button class="big" id="ok" disabled>${t("confirm")}</button><button id="no">${t("cancel")}</button>`);
+      const mark = () => {
+        [0, 1].forEach(d => $("d" + d).className = d == day ? "sel" : "");
+        all(".opts button").forEach(b => b.className = when && +b.dataset.d == when.day && b.dataset.v == when.time ? "sel" : "");
+        $("ok").disabled = !when
       };
-    };
+      const typed = () => {
+        const v = $("tm").value; if (!v) return mark();
+        const [h, m] = v.split(":").map(Number); const good = valid(day, h * 60 + m);
+        when = good ? { day, time: v } : null; $("err").textContent = good ? "" : t("badTime"); mark()
+      };
+      all(".opts button").forEach(b => b.onclick = () => { day = +b.dataset.d; when = { day, time: b.dataset.v }; $("tm").value = $("tm").textContent = b.dataset.v; $("err").textContent = ""; mark() });
+      $("d0").onclick = () => { day = 0; when = null; typed() }; $("d1").onclick = () => { day = 1; when = null; typed() };
+      $("tm").onclick = () => openWheel($("tm").value || hm(Math.min(CLOSE, Math.ceil(Math.max(OPEN, nowMin() + 30) / 5) * 5)), () => day, v => { $("tm").value = $("tm").textContent = v; $("err").textContent = ""; typed() }); $("no").onclick = close; $("ok").onclick = () => name ? send() : askName(); mark();
+    }
+    // 24 soatlik g'ildirak: aylantirib yoki yozib tanlanadi
+    function openWheel(start, getDay, done) {
+      const p = document.createElement("div"); p.id = "picker";
+      const col = (id, from, to) => `<div class="col"><input id="i${id}" inputmode="numeric" maxlength="2" aria-label="${t(id)}"><small>${t(id)}</small><div class="wheel" id="w${id}">${Array.from({ length: to - from + 1 }, (_, i) => `<div>${String(from + i).padStart(2, "0")}</div>`).join("")}</div></div>`;
+      p.innerHTML = `<div class="box"><h2>${t("exact")}</h2><div class="cols">${col("h", 6, 20)}<b>:</b>${col("m", 0, 59)}</div><small class="warn" id="werr"></small><button class="big" id="wok">${t("confirm")}</button><button id="wno">${t("cancel")}</button></div>`;
+      document.body.appendChild(p);
+      const [h0, m0] = start.split(":").map(Number);
+      [["h", 6, 20, h0], ["m", 0, 59, m0]].forEach(([id, from, to, v]) => {
+        const w = $("w" + id), inp = $("i" + id), go = x => w.scrollTop = (Math.min(to, Math.max(from, x)) - from) * 44;
+        inp.value = String(v).padStart(2, "0"); go(v);
+        w.onscroll = () => { if (document.activeElement !== inp) inp.value = String(Math.min(to, from + Math.round(w.scrollTop / 44))).padStart(2, "0") };
+        w.onpointerdown = w.ontouchstart = w.onwheel = () => inp.blur();
+        w.onclick = e => { if (e.target !== w) { inp.value = e.target.textContent; go(+inp.value) } };
+        inp.onfocus = () => inp.select();
+        inp.oninput = () => { inp.value = inp.value.replace(/\D/g, ""); if (inp.value) go(+inp.value) };
+      });
+      $("wno").onclick = () => p.remove();
+      $("wok").onclick = () => {
+        const h = +$("ih").value, m = +$("im").value;
+        if (!$("ih").value || !$("im").value || m > 59 || !valid(getDay(), h * 60 + m)) return $("werr").textContent = t("badTime");
+        p.remove(); done(hm(h * 60 + m))
+      };
+    }
+    function askName() {
+      show(`<h2>${t("askName")}</h2><input id="fn" placeholder="${t("fn")}" maxlength="30"><input id="ln" placeholder="${t("ln")}" maxlength="30"><button class="big" id="ok">${t("send")}</button><button id="no">${t("cancel")}</button>`);
+      $("no").onclick = close;
+      $("ok").onclick = () => { const f = $("fn").value.trim(); if (!f) return $("fn").focus(); name = (f + " " + $("ln").value.trim()).trim(); save("name", name); send() };
+    }
     async function send() {
       if (busy) return; busy = true;
-      const name = load("name") || window.tmpName;
-      // Bir haftadagi soniya raqami: 7 kundan keyin qayta ishlatiladi
-      const id = String(Math.floor(Date.now() / 1000) % 604800).padStart(6, "0");
-      const until = new Date(Date.now() + 6048e5).toLocaleDateString("ru-RU");
-      const text = `🆔 ID: ${id}\n(${name})\n\n${lines()}\n\n💰 Jami: ${money(sum())}` + (cur == "UZS" ? "" : ` (${sum()} so'm)`);
-      show(`<h2>Yuborilmoqda…</h2>`);
+      show(`<h2>${t("sending")}</h2>`);
       try {
-        if (WORKER_URL) {const r = await fetch(WORKER_URL, {method: "POST", body: text}); if (!r.ok) throw 0}
-        show(`<h2>${WORKER_URL ? "Buyurtma qabul qilindi" : "Sinov: yuborilmadi"}</h2><div id="receipt"></div><h2>ID: ${id}</h2><small>${until} gacha amal qiladi. Skrinshot qilib oling.</small><button class="big" id="done">Yopish</button><button id="rename">Ismni o'zgartirish</button>`);
-        $("receipt").textContent = `${name}\n${lines()}\nTaxminiy to'lov: ${money(sum())}`;
-        $("done").onclick = () => {qty.fill(0); sel = null; close(); draw()};
-        $("rename").onclick = () => {save("name", ""); window.tmpName = ""; qty.fill(0); sel = null; close(); draw()};
+        if (!WORKER_URL) throw new Error("WORKER_URL?");
+        const r = await fetch(WORKER_URL, { method: "POST", body: JSON.stringify({ name, cur, lang, qty, day: when.day, time: when.time }) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const o = await r.json();
+        show(`<h2>${t("done")}</h2><div id="receipt"></div><h2>ID: ${o.id}</h2><small>${t("valid")(o.until)}</small><button class="big" id="done">${t("close")}</button><button id="rename">${t("rename")}</button>`);
+        const lines = qty.map((q, i) => q ? `• ${t("breads")[i]} × ${q} = ${money(q * o.prices[i])}` : "").filter(Boolean).join("\n");
+        $("receipt").textContent = `${name}\n${lines}\n⏰ ${t("pickup")}: ${label(when)}\n${t("pay")}: ${money(o.total)}`;
+        const reset = () => { qty.fill(0); sel = null; close(); draw() };
+        $("done").onclick = reset; $("rename").onclick = () => { name = ""; save("name", ""); reset() };
       } catch (e) {
-        show(`<h2>Yuborilmadi</h2><p>Internetni tekshirib, qayta urinib ko'ring.</p><button class="big" id="done">Yopish</button>`);
-        $("done").onclick = close;
+        show(`<h2>${t("fail")}</h2><p id="why"></p><button class="big" id="done">${t("close")}</button>`);
+        $("why").textContent = e.message; $("done").onclick = close;
       }
       busy = false;
     }
+    $("grid").onclick = e => { const b = e.target.closest(".bread"); if (b) { sel = +b.dataset.i; draw() } };
+    $("plus").onclick = () => { qty[sel] = Math.min(99, qty[sel] + 1); draw() };
+    $("minus").onclick = () => { qty[sel]--; draw() };
+    $("cur").onclick = e => { if (e.target.dataset.c) { cur = e.target.dataset.c; draw() } };
+    $("langs").onclick = e => { if (e.target.dataset.l) { lang = e.target.dataset.l; save("lang", lang); draw() } };
+    $("send").onclick = askTime;
+    $("dots").onclick = () => $("menu").classList.toggle("open");
+    $("menu").onclick = e => { const p = e.target.dataset.p; if (!p) return; all(".page").forEach(x => x.classList.toggle("on", x.id == p)); $("menu").classList.remove("open") };
+    if (WORKER_URL) fetch(WORKER_URL).then(r => r.ok ? r.json() : Promise.reject()).then(d => { d.breads.forEach((b, i) => PRICES[i] = b[1]); Object.assign(RATES, d.rates); draw() }).catch(() => { });
     draw();
   </script>
 </body>
