@@ -66,7 +66,7 @@
       cursor: pointer
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0 var(--ink)
     }
@@ -403,7 +403,7 @@
       <div class="row" id="cur"><button data-c="UZS">UZS</button><button data-c="RUB">RUB ₽</button><button
           data-c="USD">USD $</button></div>
       <div class="total" id="total"></div>
-      <button class="big" id="send" data-t="next" hidden></button>
+      <button class="big" id="send" data-t="next" disabled></button>
     </main>
     <section class="page" id="info">
       <div class="box card">
@@ -476,7 +476,7 @@
       $("grid").innerHTML = PRICES.map((p, i) => `<button class="bread ${i === sel ? "sel" : ""}" data-i="${i}"><i>${ICONS[i]}</i>${t("breads")[i]}<small>${money(p)}</small>${qty[i] ? `<b>${qty[i]}</b>` : ""}</button>`).join("");
       $("picked").textContent = sel === null ? t("pick") : `${t("breads")[sel]}: ${qty[sel]}`;
       $("plus").disabled = sel === null; $("minus").disabled = sel === null || !qty[sel];
-      $("total").textContent = t("total") + ": " + money(sum()); $("send").hidden = !sum();
+      $("total").textContent = t("total") + ": " + money(sum()); $("send").disabled = !sum();
       all("#cur button").forEach(b => b.className = b.dataset.c == cur ? "sel" : "");
       all("#langs button").forEach(b => b.className = b.dataset.l == lang ? "sel" : "");
     }
